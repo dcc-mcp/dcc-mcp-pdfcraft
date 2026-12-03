@@ -73,7 +73,7 @@ def make_case(
     destination: Path,
     filmcraft_head: str,
     host_version: str = "pdfcraft-cli 0.7.1",
-    core_version: str = "0.20.44",
+    core_version: str = "0.22.2",
 ) -> dict:
     media_info = inspect_media(media)
     destination.mkdir(parents=True, exist_ok=False)

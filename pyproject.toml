@@ -22,7 +22,7 @@ classifiers = [
   "Topic :: Multimedia :: Graphics",
 ]
 # Stay on the tested Core minor line; new minor APIs require adapter validation.
-dependencies = ["dcc-mcp-core>=0.20.44,<0.21.0", "jsonschema>=4.18,<5"]
+dependencies = ["dcc-mcp-core>=0.22.2,<0.23.0", "jsonschema>=4.18,<5"]
 
 [project.optional-dependencies]
 dev = ["build>=1.2", "pytest>=8", "ruff>=0.8", "twine>=6"]
