@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.0...v0.3.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* restore Python 3.9 CI and clarify release docs ([1788ab2](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/1788ab2620d9027de8d0f7e3055ce9b2073d5bf4))
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.2.0...v0.3.0) (2026-10-25)
 
 
