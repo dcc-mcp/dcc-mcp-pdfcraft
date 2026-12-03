@@ -1,7 +1,8 @@
 # PhotoCraft and FilmCraft assets in native PdfCraft
 
-This opt-in acceptance extends the existing FilmCraft storyboard proof. It does
-not rerun PhotoCraft's producer workflow or the Nuke consumer tests. It consumes
+This acceptance extends the existing FilmCraft storyboard proof and runs in the
+native CI job. It does not rerun PhotoCraft's producer workflow or the Nuke
+consumer tests. It consumes
 two immutable, original PhotoCraft test images and one independently decoded
 frame from the current FilmCraft native export.
 
@@ -83,8 +84,10 @@ resolution PNG, normalized PNG, dimensions, center offset, decoded pixel hashes,
 Poppler version and executable hash are retained. A data-only diagnostic using
 the already provided Poppler 26.07.0 reproduced the 72 dpi discrepancy and
 yielded MAE 0/max 0 for every pixel with the fixed 4× method. This diagnostic is
-not a Windows PdfCraft output/publication test; a new real Linux run is still
-required after the contract correction.
+not a Windows PdfCraft output/publication test. A subsequent [native Linux CI
+job](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/actions/runs/46432599341/job/141896015620)
+passed the asset handoff step on adapter commit
+`5abcb3f6d93772c063adb14f65bdccda41b0c075` after the contract correction.
 
 This qualifies the specified pixel-grid comparison, not identical pixels in
 Poppler's default 72 dpi display mode or all PDF viewers. Native rendering stays

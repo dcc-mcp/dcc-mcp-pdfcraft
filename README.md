@@ -34,9 +34,10 @@ python -m pip install .
 
 PdfCraft has no embedded Python. Select the interpreter through the existing
 DCC-MCP Runtime/launcher configuration; this adapter does not install or switch
-a shared Python runtime. The current draft retains version 0.2.0 but differs
-from tag `v0.2.0`; it must not replace that tag's artifacts under the same
-published version. A future release needs its own reviewed version/source.
+a shared Python runtime. The current repository version is 0.3.0, and a
+GitHub release exists for `v0.3.0`. The earlier draft differed from tag
+`v0.2.0`; artifacts from changed source must not replace an existing release
+under the same version. A future release needs its own reviewed version/source.
 
 Verify the host is reachable:
 
@@ -111,7 +112,7 @@ Native batch **file publication requires POSIX descriptor-relative, no-follow su
 
 ### FilmCraft → PdfCraft showcase
 
-[Time, held twice](docs/native-storyboard.md) takes three frames from a real, half-speed FilmCraft MP4 and makes an editable two-page PdfCraft review sheet. The opt-in CI job recreates both applications' work through MCP, saves and reopens the native documents, and uploads the PDF, previews and machine-readable evidence. Independent checks compare every embedded frame pixel and render the resulting PDF with Poppler.
+[Time, held twice](docs/native-storyboard.md) takes three frames from a real, half-speed FilmCraft MP4 and makes an editable two-page PdfCraft review sheet. The native CI job runs on pull requests to main, pushes to main and release-please branches, and the weekly schedule. It recreates both applications' work through MCP, saves and reopens the native documents, and uploads the PDF, previews and machine-readable evidence. Independent checks compare every embedded frame pixel and render the resulting PDF with Poppler.
 
 The current native CI fixtures target official FilmCraft 0.12.0 and PdfCraft
 0.13.0. Their archive and executable hashes are checked before execution; these

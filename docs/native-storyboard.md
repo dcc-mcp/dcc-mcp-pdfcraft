@@ -19,7 +19,7 @@ The CI workflow `native-paired-workflow` contains the complete paired run. Its c
 - Archive SHA-256: `fd40f80157856cadd4348a464ef0acde8f19894d831d78e9823708ecf70a3352`, matching both the release API and `SHA256SUMS.txt`.
 - Extracted CLI SHA-256: `2283260fc06a2cadc32c2836fcdd29ed2996418ab3c03291e01a3d20328d157e`.
 
-The helper validates the archive layout and extracts only that executable. It never runs it. The previous qualified baseline was PdfCraft CLI v0.7.1 and FilmCraft Web/WASM v0.7.2 at adapter `1109592c164ebb4b124997ea2d9fd5eff7c5274c`. The current target needs the actual native job's successful result before being described as qualified. These pins are reproducible fixtures, not adapter runtime version restrictions; tool schemas still come from the live CLI. Downloads are opt-in; the adapter never installs a host on a user's behalf.
+The helper validates the archive layout and extracts only that executable. It never runs it. The previous qualified baseline was PdfCraft CLI v0.7.1 and FilmCraft Web/WASM v0.7.2 at adapter `1109592c164ebb4b124997ea2d9fd5eff7c5274c`. The current target's [native CI job passed](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/actions/runs/46432599341/job/141896015620) on adapter commit `5abcb3f6d93772c063adb14f65bdccda41b0c075`; this does not qualify desktop control or other platforms. These pins are reproducible fixtures, not adapter runtime version restrictions; tool schemas still come from the live CLI. Manual downloads are opt-in; the CI job fetches its pinned runtimes, and the adapter never installs a host on a user's behalf.
 
 ```bash
 python -m pip install -e ".[dev]" -e ./filmcraft-proof pillow pypdf
