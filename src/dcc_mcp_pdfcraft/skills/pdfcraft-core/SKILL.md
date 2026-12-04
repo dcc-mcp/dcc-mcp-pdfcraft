@@ -4,7 +4,7 @@ description: >-
   Inspect PDF documents, discover installed PdfCraft capabilities, and create
   root-confined document batches with native save, reopen and render checks.
 license: MIT
-compatibility: "PdfCraft native CLI with the required discovered tools; dcc-mcp-core >=0.20.44,<0.21.0"
+compatibility: "PdfCraft native CLI with the required discovered tools; dcc-mcp-core >=0.22.2,<0.23.0"
 allowed-tools: "python"
 metadata:
   dcc-mcp:

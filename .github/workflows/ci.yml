@@ -25,7 +25,7 @@ env:
 
 jobs:
   minimum-core:
-    name: Minimum Core 0.20.44 / Python 3.9
+    name: Minimum Core 0.22.2 / Python 3.9
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.9"
-      - run: python -m pip install -e ".[dev]" "dcc-mcp-core==0.20.44"
+      - run: python -m pip install -e ".[dev]" "dcc-mcp-core==0.22.2"
       - run: python -m pytest
 
   test:
@@ -94,8 +94,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install adapters and independent media/PDF validators
-        run: python -m pip install -e ".[dev]" -e ./filmcraft-proof pillow pypdf
+      - name: Install PdfCraft and independent media/PDF validators
+        run: python -m pip install -e ".[dev]" pillow pypdf
+      # The pinned FilmCraft producer and PdfCraft consumer exchange a verified file,
+      # not an in-process API. Keep the producer's Core dependency isolated.
+      - name: Install the pinned FilmCraft producer in its own environment
+        run: |
+          python -m venv "$RUNNER_TEMP/filmcraft-proof"
+          "$RUNNER_TEMP/filmcraft-proof/bin/python" -m pip install -e ./filmcraft-proof
       - name: Install native media validators
         run: |
           sudo apt-get update
@@ -107,7 +113,7 @@ jobs:
         run: python scripts/fetch-native-runtime.py
       - name: Edit and export with real native FilmCraft through MCP
         run: >-
-          python filmcraft-proof/tests/mcp-e2e.py
+          "$RUNNER_TEMP/filmcraft-proof/bin/python" filmcraft-proof/tests/mcp-e2e.py
           --mode native
           --native-cli filmcraft-proof/runtime/filmcraft-cli
           --output evidence/filmcraft

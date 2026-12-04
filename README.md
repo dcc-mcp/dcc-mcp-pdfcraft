@@ -19,31 +19,72 @@ This adapter adds the things a standalone MCP server does not provide:
 
 What it deliberately does **not** do is reimplement PdfCraft's command set. Tool ids are resolved at runtime against the table the installed host reports, so capability discovery and argument validation follow the installed host. Document writes use a deliberately reviewed subset; discovering a tool does not grant permission to execute it.
 
-## Requirements
+## Install and enable with the DCC-MCP CLI
 
-- Python 3.9 or newer; DCC-MCP Core 0.20.44 through the tested 0.20.x line
-- [PdfCraft](https://github.com/storytold/pdfcraft) 0.5 or newer — only `pdfcraft-cli` is required; the desktop app is optional
-
-## Installation
-
-PyPI publication is not yet confirmed. For a reviewed source checkout:
+The official `dccmcp` CLI is the standard installation and enablement path for
+DCC-MCP adapters and skills. `dcc-mcp-cli` remains a compatibility executable
+for existing automation, not a second installation source. Install a released
+CLI from its [dedicated repository](https://github.com/dcc-mcp/dcc-mcp-cli),
+review the installer before running it, and verify the command:
 
 ```bash
-python -m pip install .
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
 ```
 
-PdfCraft has no embedded Python. Select the interpreter through the existing
-DCC-MCP Runtime/launcher configuration; this adapter does not install or switch
-a shared Python runtime. The current repository version is 0.3.0, and a
-GitHub release exists for `v0.3.0`. The earlier draft differed from tag
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows and macOS users should follow the release-specific instructions in the
+CLI repository. Check the installed CLI help before running commands in a new
+version. A discovery flow looks like this:
+
+```bash
+dccmcp --help
+dccmcp doctor
+dccmcp list
+dccmcp describe <returned-tool-slug>
+dccmcp call <returned-tool-slug> --json '{}'
+```
+
+Use `dccmcp search` with the host type advertised by `dccmcp list`, then follow
+the returned next step and tool slug instead of assuming a tool name or host
+identifier.
+The CLI installs and enables the adapter and its bundled skill; PdfCraft itself
+is a separate host, as described below. Direct package installation is only a
+Python-environment supplement, not the primary route:
+
+```bash
+python -m pip install dcc-mcp-pdfcraft
+```
+
+PyPI publication is not yet confirmed. For a reviewed source checkout, use
+`python -m pip install .` instead. The current repository version is 0.3.0,
+and a GitHub release exists for `v0.3.0`. The earlier draft differed from tag
 `v0.2.0`; artifacts from changed source must not replace an existing release
 under the same version. A future release needs its own reviewed version/source.
 
-Verify the host is reachable:
+PdfCraft has no embedded Python. Select the interpreter through the existing
+DCC-MCP Runtime/launcher configuration; the adapter does not install or switch
+a shared Python runtime. Verify the host is reachable:
 
 ```bash
 dcc-mcp-pdfcraft-install
 ```
+
+## Requirements
+
+- Python 3.9 or newer; this adapter does not lower or remove the older Python
+  compatibility supported by shared DCC-MCP packages
+- DCC-MCP Core `>=0.22.2,<0.23.0` — the same declared floor and tested minor
+  line as the adapter manifest and bundled skill
+- [PdfCraft](https://github.com/storytold/pdfcraft) 0.5 or newer — only `pdfcraft-cli` is required; the desktop app is optional
 
 ## Usage
 
