@@ -21,7 +21,7 @@ What it deliberately does **not** do is reimplement PdfCraft's command set. Tool
 
 ## Requirements
 
-- Python 3.9 or newer; DCC-MCP Core 0.20.44 through the tested 0.20.x line
+- Python 3.9 or newer; DCC-MCP Core 0.22.2 through the tested 0.22.x line
 - [PdfCraft](https://github.com/storytold/pdfcraft) 0.5 or newer — only `pdfcraft-cli` is required; the desktop app is optional
 
 ## Installation

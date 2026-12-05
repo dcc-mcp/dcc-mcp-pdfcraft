@@ -112,7 +112,7 @@ python scripts/native_asset_handoff_acceptance.py \
   --output evidence/asset-handoff \
   --pdfcraft-cli runtime/pdfcraft-cli-0.13.0-linux-x86_64/pdfcraft-cli \
   --expected-cli-sha256 2283260fc06a2cadc32c2836fcdd29ed2996418ab3c03291e01a3d20328d157e \
-  --filmcraft-head b2109ba45833438aadea935401e536dc6f74bc0e
+  --filmcraft-head ebaaad35d94ab2776abc21e69977d113b6ecf2fb
 ```
 
 Pillow and pypdf are independent test oracles, while FFmpeg/FFprobe and Poppler

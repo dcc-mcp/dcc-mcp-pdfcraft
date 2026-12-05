@@ -14,7 +14,7 @@ This proves **native CLI/Core MCP integration** for PdfCraft. It does not establ
 
 ## Reproduce on Linux
 
-The CI workflow `native-paired-workflow` contains the complete paired run. Its current qualification target uses FilmCraft adapter fixture commit `b2109ba45833438aadea935401e536dc6f74bc0e`, not a moving branch. This is reviewed draft source used as an acceptance fixture, not a released dependency or a claim that its publishing workflow is enabled. FilmCraft's helper pins its official native v0.12.0 archive and CLI. PdfCraft's helper independently pins the official [v0.13.0 CLI archive](https://github.com/storytold/pdfcraft/releases/tag/v0.13.0), release source `53199fb4fa36f3c95b539add6218c57aeb2f823c`:
+The CI workflow `native-paired-workflow` contains the complete paired run. Its current qualification target uses FilmCraft adapter fixture commit `ebaaad35d94ab2776abc21e69977d113b6ecf2fb`, not a moving branch. This is reviewed draft source used as an acceptance fixture, not a released dependency or a claim that its publishing workflow is enabled. FilmCraft's helper pins its official native v0.12.0 archive and CLI. PdfCraft's helper independently pins the official [v0.13.0 CLI archive](https://github.com/storytold/pdfcraft/releases/tag/v0.13.0), release source `53199fb4fa36f3c95b539add6218c57aeb2f823c`:
 
 - Archive SHA-256: `fd40f80157856cadd4348a464ef0acde8f19894d831d78e9823708ecf70a3352`, matching both the release API and `SHA256SUMS.txt`.
 - Extracted CLI SHA-256: `2283260fc06a2cadc32c2836fcdd29ed2996418ab3c03291e01a3d20328d157e`.
@@ -32,7 +32,7 @@ python filmcraft-proof/tests/mcp-e2e.py \
 python scripts/native_storyboard_acceptance.py \
   --media evidence/filmcraft/export.mp4 --output evidence/pdfcraft \
   --pdfcraft-cli runtime/pdfcraft-cli-0.13.0-linux-x86_64/pdfcraft-cli \
-  --filmcraft-head b2109ba45833438aadea935401e536dc6f74bc0e
+  --filmcraft-head ebaaad35d94ab2776abc21e69977d113b6ecf2fb
 ```
 
 The output directory must be new. Results include `filmcraft-pdfcraft-storyboard.pdf`, native and independent PNG renders, extracted frames, source MP4, requested steps, actual MCP results and `mcp-report.json`. GitHub Actions retains the full paired evidence for 14 days. Archive it separately if longer retention is needed.
