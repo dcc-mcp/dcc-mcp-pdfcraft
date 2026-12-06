@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.0...v0.3.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#11](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/issues/11)) ([3e6483b](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/3e6483b1231c7cb4fcf56dc72dd16a4e989404d2))
+* restore Python 3.9 CI and clarify release docs ([1788ab2](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/1788ab2620d9027de8d0f7e3055ce9b2073d5bf4))
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.2.0...v0.3.0) (2026-10-25)
 
 
