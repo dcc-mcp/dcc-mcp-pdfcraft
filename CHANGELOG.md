@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.2](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.1...v0.3.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* raise PdfCraft Core dependency baseline to 0.22.2 ([5bacabf](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/5bacabf2a722b59bd175fa5070d0420921cb0afd))
+* raise PdfCraft Core dependency baseline to 0.22.2 ([38c3e14](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/38c3e14338c66b17c89e522bc70063782ced2dd3))
+
+
+### Documentation
+
+* document standard CLI setup path ([01a2363](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/01a236303e854612b031b2771c40527fa1184aef))
+
 ## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.0...v0.3.1) (2026-12-05)
 
 
