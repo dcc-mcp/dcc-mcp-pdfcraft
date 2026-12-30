@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.3](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.2...v0.3.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** pin vx-just-toolchain workflow to vx-org/vx release ([f444cef](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/f444cef38bbf8c30572bd026f91217144be449ff))
+* **ci:** update vx-just-toolchain reusable workflow to vx-org/vx ([fe59a72](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/fe59a72d6ee32d1731f216be29cdbd51c0b7669a))
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([3432f8e](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/3432f8ef1893460b467d9babdc8f19afbdb65acd))
+* refresh the generated DCC Buddy host matrix pointer ([6449320](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/commit/6449320b7e9ce6e81d7c3adbbb276fe90695ca79))
+
 ## [0.3.2](https://github.com/dcc-mcp/dcc-mcp-pdfcraft/compare/v0.3.1...v0.3.2) (2026-12-14)
 
 
